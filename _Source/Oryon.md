@@ -39,9 +39,16 @@ Estimating relative 6d pose.
 > 기존 방법은 (i) 비디오 시퀀스 같은 **물체의 사전 정보**가 필요하거나, (ii) 회전만 추정하거나, (iii) 같은 씬이나 연속 프레임을 가정한다. Oryon은 **텍스트 프롬프트만으로** 물체를 지정하고, **서로 다른 두 씬의 RGBD 이미지 한 쌍**만으로 full 6D 상대 포즈를 추정하도록 문제를 새로 정의한다.
 
 ## Method
+학습은 크게 네 단계로 이뤄진다
 ### Encoding
-x
+두 이미지를 그대로 CLIP 이미지 인코더에 통과시켜서(크롭 없이) 두 개의 Feature maps $E^A, E^Q$를 얻는다. 앞으로 $A$는 Anchor, $Q$는 Query를 의미한다. 텍스트 프롬프트도 CLIP의 텍스트 인코더에 통과시켜 text feature $e^T$를 얻는다. 
+CLIP 인코더의 특징: 의미(semantic)에 대한 정보는 풍부. 하지만 외형(appearance), 공간 등의 정보는 부족함
+이 Task의 목적은 단순히 이미지를 설명하는게 아니라, 동일한 물체로 보이는 특징점들을 대응시키는 것이다. $\rightarrow$ 공간에 대한 정보가 추가로 필요함!
 ### Text-visual fusion
+그 추가 정보를 Swin Transformer를 이용해 준다. 두 이미지를 그대로 guidance backbone 신경망에 통과시켜 
 ### Decoding
 ### Optimization
+
+---
+
 ### Test(Matching & Registration)
