@@ -45,8 +45,12 @@ Estimating relative 6d pose.
 CLIP 인코더의 특징: 의미(semantic)에 대한 정보는 풍부. 하지만 외형(appearance), 공간 등의 정보는 부족함
 이 Task의 목적은 단순히 이미지를 설명하는게 아니라, 동일한 물체로 보이는 특징점들을 대응시키는 것이다. $\rightarrow$ 공간에 대한 정보가 추가로 필요함!
 ### Text-visual fusion
-그 추가 정보를 Swin Transformer를 이용해 준다. 두 이미지를 그대로 guidance backbone 신경망에 통과시켜 
+그 추가 정보를 Swin Transformer를 이용해서 만들어준다. 두 이미지를 그대로 해당 신경망에 통과시켜 $\phi_{TV}$라는 신경망의 입력으로 준다. 이 신경망은 첫 번째 단계에서 인코딩 된 결과와 이 guidance 결과를 입력으로 받아 [[Cost Volume]]을 만들어낸다. 여기까지의 과정이 아래 figure에 나타난다.
+![[Pasted image 20261130002925.png|312]]
+여기서 계산되는 Cost는 이미지 인코더의 결과 $E^A, E^Q$와 $e^T$ 사이의 비용이며, 두 이미지 사이의 비용이 아니다. 그리고 guidance 인코더의 결과는 cost aggregation 단계에 사용된다. 
 ### Decoding
+
+
 ### Optimization
 
 ---
