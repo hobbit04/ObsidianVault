@@ -49,10 +49,17 @@ CLIP 인코더의 특징: 의미(semantic)에 대한 정보는 풍부. 하지만
 ![[Pasted image 20261130002925.png|312]]
 여기서 계산되는 Cost는 이미지 인코더의 결과 $E^A, E^Q$와 $e^T$ 사이의 비용이며, 두 이미지 사이의 비용이 아니다. 그리고 guidance 인코더의 결과는 cost aggregation 단계에 사용된다. 
 ### Decoding
-
+인코더가 차원을 다 줄여놨으니(24 x 24) 디코더를 사용해 최종적으로 Feature maps $F^A, F^Q$를 생성한다. 이때 guidance encoder의 결과를 input feature map에 붙여서(concat) 디코더를 통과시킴으로써 공간에 대한 정보를 추가한다. 
+![[Pasted image 20261130221212.png|397]]
+마지막으로 segmentation head를 붙여서 프롬프트로 지정된 물체의 마스크를 생성한다. 
 
 ### Optimization
+손실함수는 최종적으로 다음과 같이 정의된다. $$l=\lambda_Ml_M+l_F$$여기서 $l_M$과 $l_F$는 각각 Dice loss, Feature loss를 의미한다. 
+- Dice loss: Segmentation을 학습 시키기 위한 mask loss로, cross entropy보다 효과가 좋았다고 한다. 예측과 정답이 얼마나 겹치는지를 최적화한다. 
+- Feature loss: Matching을 학습시키기 위한 FCGF 계열의 loss 이다. Positive loss와 Negative loss의 가중합으로 구성되며 각각 같은 부위를 가리키면 가까워지게, 다른 부위를 가리키면 멀어지게 만드는 방식이다. 
 
 ---
 
 ### Test(Matching & Registration)
+1. 마스크 추정
+2. 
