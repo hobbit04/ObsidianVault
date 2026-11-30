@@ -64,4 +64,4 @@ CLIP 인코더의 특징: 의미(semantic)에 대한 정보는 풍부. 하지만
 1. 마스크 추정
 2. Feature map에서 마스크에 해당하는 feature만 선택
 3. A -> Q 방향으로 nearest neighbor 방식으로 feature를 선택한다. 최대 500쌍을 넘지 않도록 한다.
-4. 
+4. 3D 좌표로 변환시키고, 해당 point cloud 에서 상대 Pose를 추정한다. 여기선 PointDSC 라는 알고리즘을 이용한다.
