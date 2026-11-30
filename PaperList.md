@@ -1,3 +1,4 @@
+One2Any.pdf, https://arxiv.org/pdf/2505.04109
 Oryon.pdf, https://arxiv.org/pdf/2312.00690
 FlashSAC.pdf, https://arxiv.org/pdf/2604.04539v1
 FoundationPose.pdf, https://arxiv.org/pdf/2312.08344
