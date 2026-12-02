@@ -2,6 +2,7 @@
 tags:
   - 3D
   - ComputerVision
+  - IndexPage
 ---
 3차원 데이터 셋을 구성하는 여러 방식들에 대해 정리해본다.
 
