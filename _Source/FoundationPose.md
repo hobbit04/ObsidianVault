@@ -20,3 +20,5 @@ Model free 세팅에서 사용하기 위한 부분으로, field 기반의 표현
 - $\Omega$ : Geometry Function. 3차원 점을 입력받아 Signed distance value $s$를 내놓는다. 
 - $\Phi$ : Appearance Function. $s$를 만드는 과정에서 생성되는 형상 feature, point normal $n$, view direction $d$를 입력으로 받아 색상 $c$를 내놓든다. 
 Object surface는 $\Omega(x)=0$인 $x$들의 집합이 된다. 
+### Pose Hypothesis Generation
+
