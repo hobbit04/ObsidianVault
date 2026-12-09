@@ -1,3 +1,5 @@
+ICG+.pdf, https://arxiv.org/pdf/2302.11458
+M3T.pdf, https://arxiv.org/pdf/2406.13129
 OVE6D.pdf, https://arxiv.org/pdf/2203.01072
 One2Any.pdf, https://arxiv.org/pdf/2505.04109
 Oryon.pdf, https://arxiv.org/pdf/2312.00690
