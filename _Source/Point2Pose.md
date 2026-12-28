@@ -12,7 +12,6 @@ date: 2026-08-25
 - 물체가 움직이고, 가려지고, 서로 상호작용 하는 경우에도 시간축에 대해 연속적인 추정을 하는 것이 목표
 - Model-free
 - 고정된 Single RGB-D 카메라로 촬영한 비디오
-- 30Hz 의 속도로 실행됨(RTX 4090)
 - **YCBMultiTrack** 데이터셋 공개
 ## Previous Limits
 - MegaPose, [[FoundationPose]]: 한번 추적을 놓친 물체를 다시 추적하는 것이 불가능. 여러 물체를 동시에 추적하는 것이 불가능
@@ -21,3 +20,21 @@ date: 2026-08-25
 - 6DOPE-GS: 물체가 화면 밖으로 나갔다가 들어오면 제대로 작동하지 않음(추적을 못한다는건가?)
 
 ## Method
+![[Pasted image 20261228163711.png]]
+핵심은 query point와 keypoint의 구분이다. 
+- Query point: 물체의 위치를 추적하는데 사용될 수 있는 특징이 있는 2차원 점. 현재 시점에 보이든, 보이지 않든 사라지지 않고 유지된다. 몇 번 프레임의 어느 지점인지를 순서쌍 $(t_q, u_q)$로 저장한다. 
+- Keypoint: Query point 집합에서 선택된 점들로, 3차원 상에 있는 점들이고 물체를 sparse 하게 나타내는 point cloud가 된다. 위 그림에서 Keypoint Map으로 나타난 그림의 각 점들이 keypoint이다. 이는 비디오의 프레임에 의존하지 않고 물체마다 하나씩 존재한다.
+### 2D (Point) Tracker
+Query point 들이 존재한다고 하자. 각 query point가 현재 프레임의 어느 좌표에 해당되는지, 그 대응을 찾는 것이 2d point tracker 가 하는 일이다(그림에선 2D Tracker 로 표기). 입력으로 query point, 즉 $(t_q, u_q)$의 집합을 받고 각 원소마다 $(u_t, \delta_t, \sigma_t)$를 내놓는다. 
+
+>여기서 일어나는 일은, 3차원 시공간에서의 어텐션과 비슷하다. 3차원 상에 query point 들을 쭉 늘어놓고, 각 query끼리 유사도를 계산한 다음(이 과정은 생략되지만) 가장 유사한 query를 각 프레임에서 고르는 것이다. 특정 시점에 보이지 않더라도 그 정보를 $\delta$에 저장하고 유지하는 방법을 통해 사라졌다 나온 물체에 대한 추적을 가능하게 했다
+
+### Sampling 
+특정 조건을 만족하는 경우, 새로운 keypoints 를 얻을 필요가 생긴다. 이를 얻기 위해 먼저 SuperPoint 라는 방법을 이용해 후보 keypoints 집합을 얻는다. 이후 greedy 하게 아래 수식을 최대화 하는 점을 선택한다. $$J_k=\lambda s_k+(1-\lambda)\min(\frac{d_k}{r_\text{ideal}},1)-\beta \rho(d_k)$$
+첫 번째 항은 물체의 trackability, 두 번째 항은 spatial spread 정도를 높게 가져가도록 유도하고 마지막 항은 기존에 있던 keypoint 들과 너무 가깝지 않도록 penalize 한다.
+
+### Frame-to-map
+이제 모델의 최종 output이 될 $T^C_{O_{i, t}}$ 를 구해야 한다. 물체마다 구한 keypoint map과 현재 프레임에서 만든 point cloud가 최대한 일치하게 하는 변환(Translation)을 의미한다. 
+
+Query point 중에서 안보이는 점들과 Keypoint map에 없는 점들은 무시한다. 남은 점들과 현재 프레임의 depth 정보를 이용해 3d point cloud를 만든다. 이를 $\tilde{p}_n$ 라고 한다. Map에는 이미 검증된 keypoint 들이 저장되어 있는데, 그 중 $\tilde{p}_n$를 만드는데 사용된 점들만으로 구성된 $p_n$을 만들고 두 point cloud를 이용해 T를 구한다.
+
