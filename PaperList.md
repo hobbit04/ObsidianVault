@@ -1,3 +1,4 @@
+Point2Pose.pdf, https://arxiv.org/pdf/2604.10415
 se(3)-TrackNet.pdf, https://arxiv.org/pdf/2007.13866
 ICG+.pdf, https://arxiv.org/pdf/2302.11458
 M3T.pdf, https://arxiv.org/pdf/2406.13129
