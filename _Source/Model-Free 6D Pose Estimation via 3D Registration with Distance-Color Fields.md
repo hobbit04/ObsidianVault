@@ -20,6 +20,3 @@ Object onboarding 과정이라고도 한다.
 ### 3d registration
 생성한 mesh와 주어진 query에서 점을 2048개 추출해 각 점마다 descriptor 생성. Mesh의 각 점에 대해 가장 유사한 descriptor를 가진 query에서의 점을 찾아 저장. 반대 방향도 저장. 그 두 집합을 합집합하면 최대 4096쌍으로 이루어진 집합이 나옴. -> 여기서 3쌍씩 뽑아 가면서 RANSAC
 
-
-
-
