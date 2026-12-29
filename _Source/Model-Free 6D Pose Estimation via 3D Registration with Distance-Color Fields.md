@@ -7,7 +7,7 @@ venue: CVPR
 ---
 [[CVPR27_Model_Free_6D_Pose_Estimation_via_3D_Registration 2.pdf]]
 ## Task
-6D pose estimation. 그 중에서도 Model-free(CAD 등의 3d 모델링 정보 없음), single-reference(하나의 시점에서 촬영된 이미지 하나만을 이용) 방식의 estimation이 목적이다. 
+6D pose estimation. 그 중에서도 Model-free(CAD 등의 3d 모델링 정보 없음), single-reference(하나의 시점에서 촬영된 RGB-D 이미지 하나만을 이용) 방식의 estimation이 목적이다. 
 
 Reference view, query view 두 개가 입력(object mask 포함)으로 들어오면 reference view에서 위치한 물체가 어떤 변환을 거쳐야 query view의 상태가 될지, 그 상대 포즈를 출력한다. 
 ## Previous Limits
