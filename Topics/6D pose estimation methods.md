@@ -9,4 +9,5 @@ tags:
 2. [[FoundationPose]]
 3. [[Oryon]]
 4. [[One2Any]]
-5. 
+5. [[Point2Pose]]
+6. 
